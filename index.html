@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      name="description"
+      content="안속아: 매일 5문제로 가격 함정을 피하는 생활형 마이크로게임"
+    />
+    <meta name="robots" content="noindex, nofollow, noarchive" />
+    <title>안속아</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <section class="phone" aria-label="안속아 프리토타입">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">오늘의 가격감각</p>
+            <h1>안속아</h1>
+          </div>
+          <div class="progressText" id="progressText">1 / 5</div>
+        </header>
+
+        <div class="progressTrack" aria-hidden="true">
+          <div class="progressBar" id="progressBar"></div>
+        </div>
+
+        <section class="card" id="app">
+          <p class="tag" id="tag">단위가격</p>
+          <h2 id="prompt">둘 중 실제로 더 싼 선택은?</h2>
+          <div class="choices" id="choices" aria-label="답변 선택"></div>
+          <div class="feedback" id="feedback" role="status" aria-live="polite" hidden></div>
+          <button class="primary" id="nextButton" type="button" hidden>다음 문제</button>
+        </section>
+
+        <section class="card result" id="result" hidden>
+          <p class="tag">결과</p>
+          <div class="score" id="resultScore">0/5</div>
+          <h2 id="resultTier">오늘은 당했다</h2>
+          <p id="resultMessage">싸 보이는 선택이 꼭 싼 선택은 아닙니다.</p>
+          <p class="streak" id="streak">1일 연속 참여</p>
+          <div class="actions">
+            <button class="primary" id="shareButton" type="button">결과 공유</button>
+            <button class="secondary" id="restartButton" type="button">오늘 다시 풀기</button>
+          </div>
+          <p class="disclaimer">
+            실제 브랜드·가격·금융상품을 쓰지 않는 실험용 게임입니다.<br />
+            플레이 기록은 이 브라우저에만 저장됩니다.
+          </p>
+        </section>
+
+        <section class="debug" id="debugPanel" hidden>
+          <div class="debugHeader">
+            <strong>Debug metrics</strong>
+            <button id="exportButton" type="button">Export JSON</button>
+          </div>
+          <pre id="debugBody">{}</pre>
+        </section>
+      </section>
+    </main>
+
+    <script type="module" src="./src/app.js"></script>
+  </body>
+</html>
