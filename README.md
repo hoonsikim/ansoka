@@ -9,8 +9,7 @@
 ## 실행
 
 ```bash
-cd /Users/shkim/hoonsikim/ventures/apps-in-toss-builder
-python3 -m http.server 4173 --directory research/20-ideas/prototypes/ansoka
+python3 -m http.server 4173
 ```
 
 브라우저에서 엽니다.
@@ -35,8 +34,7 @@ http://localhost:4173?pid=P01&debug=1
 ## 테스트
 
 ```bash
-cd /Users/shkim/hoonsikim/ventures/apps-in-toss-builder
-node --test research/20-ideas/prototypes/ansoka/test/core.test.js
+node --test test/core.test.js
 ```
 
 ## 무자본 L2 수집
@@ -47,7 +45,7 @@ node --test research/20-ideas/prototypes/ansoka/test/core.test.js
 4. 아래 명령으로 표본·첫 답변·완주·2일 재방문·공유·완주시간을 합산합니다.
 
 ```bash
-node research/20-ideas/prototypes/ansoka/tools/summarize-exports.mjs ./ansoka-exports
+node tools/summarize-exports.mjs ./ansoka-exports
 ```
 
 `“없어지면 아쉽다”` 응답은 JSON으로 추정하지 않고, 플레이 종료 후 별도 단일 질문으로 받습니다.
